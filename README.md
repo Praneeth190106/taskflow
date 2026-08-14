@@ -1,13 +1,15 @@
-# TaskFlow API
+# TaskFlow
 
-TaskFlow is a RESTful task management CRUD backend built with FastAPI, SQLAlchemy, and PostgreSQL.
+TaskFlow is a full-stack task management application built with **FastAPI**, **SQLAlchemy**, **PostgreSQL**, and a **vanilla JS frontend** — all orchestrated with Docker Compose.
 
 ## Features
 
-- **FastAPI** framework with automatic interactive API documentation (`/docs`).
-- **SQLAlchemy ORM** models & Pydantic schemas.
-- **PostgreSQL** database backend.
-- **Docker & Docker Compose** setup for single-command deployment.
+- ⚡ **FastAPI** backend with automatic interactive API docs (`/docs`)
+- 🎨 **Premium dark-mode UI** — glassmorphism design, smooth animations
+- ✅ Create, read, update, delete tasks (full CRUD)
+- 🔍 Filter tasks by All / Active / Completed
+- 🐘 **PostgreSQL** persistent storage via SQLAlchemy ORM
+- 🐳 **Docker Compose** — single command to run everything
 
 ---
 
@@ -17,63 +19,90 @@ TaskFlow is a RESTful task management CRUD backend built with FastAPI, SQLAlchem
 taskflow/
 ├── app/
 │   ├── __init__.py
-│   ├── main.py          # FastAPI app entry point & routes
-│   ├── database.py      # SQLAlchemy connection & session configuration
-│   ├── models.py        # Database models (Task)
-│   ├── schemas.py       # Pydantic validation schemas
-│   ├── crud.py          # Database queries & CRUD operations
+│   ├── main.py          # FastAPI app — mounts frontend & API routes
+│   ├── database.py      # SQLAlchemy engine & session
+│   ├── models.py        # Task database model
+│   ├── schemas.py       # Pydantic request/response schemas
+│   ├── crud.py          # Database CRUD operations
 │   └── routers/
-│       ├── __init__.py
-│       └── tasks.py     # Task endpoints (/tasks)
-├── .env                 # Environment variables
-├── .env.example         # Example environment variables template
-├── Dockerfile           # Docker container specification
-├── docker-compose.yml   # Multi-container Docker compose definition
-├── requirements.txt     # Python dependencies
-└── README.md
+│       └── tasks.py     # /tasks endpoints
+├── frontend/
+│   ├── index.html       # Single-page task manager UI
+│   ├── style.css        # Premium dark-mode styles
+│   └── app.js           # Vanilla JS — all API calls & UI logic
+├── .env                 # Environment variables (not committed)
+├── .env.example         # Template — copy to .env to get started
+├── Dockerfile           # Builds the Python + frontend image
+├── docker-compose.yml   # Runs api + db containers
+└── requirements.txt     # Python dependencies
 ```
 
 ---
 
-## Running with Docker Compose (Recommended)
+## Quick Start (Docker — Recommended)
 
-1. Start all services:
-   ```bash
-   docker compose up --build
-   ```
+### 1. Copy the env file
+```bash
+cp .env.example .env
+```
 
-2. Access the application:
-   - **API Root:** [http://localhost:8000](http://localhost:8000)
-   - **Interactive Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
-   - **Health Check:** [http://localhost:8000/health](http://localhost:8000/health)
+### 2. Start everything
+```bash
+docker compose up --build -d
+```
 
-3. Stop services:
-   ```bash
-   docker compose down
-   ```
+### 3. Open the app
+
+| URL | What you see |
+|-----|-------------|
+| http://localhost:8000 | 🎨 **Task Manager UI** |
+| http://localhost:8000/docs | 📖 Interactive API Docs |
+| http://localhost:8000/health | ✅ Health check |
+
+### 4. Stop everything
+```bash
+docker compose down
+```
 
 ---
 
-## Running Locally without Docker
+## Running Locally (Without Docker)
 
-1. Create and activate a Python virtual environment:
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   ```
+### 1. Create and activate a virtual environment
+```bash
+python3 -m venv venv
+source venv/bin/activate        # Linux/macOS
+# venv\Scripts\activate.bat     # Windows
+```
 
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 2. Install dependencies
+```bash
+pip install -r requirements.txt
+```
 
-3. Ensure PostgreSQL is running locally or set SQLite in `.env`:
-   ```bash
-   # In .env:
-   DATABASE_URL=sqlite:///./taskflow.db
-   ```
+### 3. Set up environment
+```bash
+cp .env.example .env
+# Edit .env and set DATABASE_URL to your local PostgreSQL or SQLite:
+# DATABASE_URL=sqlite:///./taskflow.db
+```
 
-4. Start the server:
-   ```bash
-   uvicorn app.main:app --reload
-   ```
+### 4. Run the server
+```bash
+uvicorn app.main:app --reload
+```
+
+The app will be available at **http://localhost:8000**.
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/tasks` | List all tasks |
+| `POST` | `/tasks/` | Create a new task |
+| `GET` | `/tasks/{id}` | Get a specific task |
+| `PUT` | `/tasks/{id}` | Update a task |
+| `DELETE` | `/tasks/{id}` | Delete a task |
+| `GET` | `/health` | Health check |

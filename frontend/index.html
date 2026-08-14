@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Task Manager</title>
+  <meta name="description" content="TaskFlow is a beautiful, modern task manager to organize your work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════ APP SHELL ═══════════ -->
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">TaskFlow</span>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-chip" id="stat-active">
+          <span class="stat-dot active-dot"></span>
+          <span id="active-count">0</span> active
+        </div>
+        <div class="stat-chip" id="stat-completed">
+          <span class="stat-dot done-dot"></span>
+          <span id="completed-count">0</span> completed
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- Add Task Card -->
+      <div class="add-card">
+        <h2 class="add-card-title">Add a new task</h2>
+        <div class="add-form" id="add-form">
+          <input
+            type="text"
+            id="task-title"
+            class="input"
+            placeholder="What needs to be done?"
+            maxlength="200"
+            autocomplete="off"
+          />
+          <textarea
+            id="task-desc"
+            class="textarea"
+            placeholder="Add a description (optional)..."
+            rows="2"
+            maxlength="1000"
+          ></textarea>
+          <button id="add-btn" class="btn btn-primary" onclick="handleAddTask()">
+            <span class="btn-icon">+</span> Add Task
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-row">
+        <div class="filter-tabs" role="tablist">
+          <button class="tab active" data-filter="all" onclick="setFilter('all')" role="tab">All</button>
+          <button class="tab" data-filter="active" onclick="setFilter('active')" role="tab">Active</button>
+          <button class="tab" data-filter="completed" onclick="setFilter('completed')" role="tab">Completed</button>
+        </div>
+        <div id="task-count-label" class="count-label"></div>
+      </div>
+
+      <!-- Task List -->
+      <div id="tasks-container" class="tasks-container">
+        <!-- Skeleton loaders shown while fetching -->
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ═══════════ EDIT MODAL ═══════════ -->
+  <div id="edit-modal" class="modal-overlay hidden" onclick="handleOverlayClick(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
+      <div class="modal-header">
+        <h2 id="modal-heading" class="modal-title">Edit Task</h2>
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="label" for="edit-title">Title</label>
+        <input type="text" id="edit-title" class="input" maxlength="200" />
+        <label class="label" for="edit-desc">Description</label>
+        <textarea id="edit-desc" class="textarea" rows="3" maxlength="1000"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="handleSaveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TOAST ═══════════ -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ DATABASE_URL = os.getenv(
     "postgresql://taskflow_user:taskflow_pass@localhost:5432/taskflow_db"
 )
 
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
